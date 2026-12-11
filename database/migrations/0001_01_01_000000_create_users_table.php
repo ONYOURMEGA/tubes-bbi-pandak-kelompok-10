@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('username')->unique();
             $table->string('role')->default('petugas');
             $table->string('password');
+            $table->boolean('aktif')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
