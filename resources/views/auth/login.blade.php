@@ -36,6 +36,15 @@
             padding: .6rem;
             font-weight: 600;
         }
+        .link-orange {
+            color: #e87a22;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .link-orange:hover {
+            color: #c25e12;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body class="d-flex align-items-center justify-content-center p-3">
@@ -60,6 +69,10 @@
                 @enderror
 
                 <button class="btn btn-primary w-100 mt-3">Login</button>
+
+                <div class="text-center mt-3 small text-muted">
+                    Belum punya akun. <a href="{{ route('register') }}" class="link-orange">Register</a>
+                </div>
             </form>
         </div>
     </div>
