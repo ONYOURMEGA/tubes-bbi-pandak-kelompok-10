@@ -71,7 +71,7 @@
                 <button class="btn btn-primary w-100 mt-3">Login</button>
 
                 <div class="text-center mt-3 small text-muted">
-                    Belum punya akun. <a href="{{ route('register') }}" class="link-orange">Register</a>
+                    Belum punya akun? <a href="{{ route('register') }}" class="link-orange">Register</a>
                 </div>
             </form>
         </div>
