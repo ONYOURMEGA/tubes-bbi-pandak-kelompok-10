@@ -51,7 +51,7 @@
                                 <td>{{ $item->jenisIkan?->nama_ikan ?? '-' }}</td>
                                 <td>{{ $item->kolam?->nama_kolam ?? '-' }}</td>
                                 <td>{{ number_format($item->jumlah, 0, ',', '.') }}</td>
-                                <td>{{ $item->pencatat?->name ?? '-' }}</td>
+                                <td>{{ $item->pencatat?->nama_lengkap ?? '-' }}</td>
                                 <td>{{ $item->created_at?->format('d-m-Y H:i') }}</td>
                                 <td>
                                     <a href="{{ route('panen.edit', $item) }}"
