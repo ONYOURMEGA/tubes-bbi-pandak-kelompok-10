@@ -1,58 +1,187 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Pencatatan Kegiatan Produksi Benih Ikan BBI Pandak
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mencatat dan memantau empat tahap produksi benih ikan air tawar di **Balai Benih Ikan (BBI) Pandak**, Desa Pandak, Kecamatan Baturraden, Kabupaten Banyumas, Jawa Tengah.
 
-## About Laravel
+Proyek ini dikerjakan oleh **Kelompok 10** sebagai Tugas Besar mata kuliah Pengembangan Aplikasi Website (PAW).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Latar belakang
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Data kegiatan produksi di BBI Pandak tersebar per tahap sehingga riwayat satu siklus produksi (dari induk sampai panen) sulit ditelusuri, rekap laporan memakan waktu, dan data acuan seperti jenis ikan dan kolam belum seragam. Sistem ini memusatkan pencatatan tersebut dan menyajikan ringkasan serta laporan yang dapat dicetak.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sistem ini mendukung SDGs nomor 9 (Industri, Inovasi, dan Infrastruktur) dan nomor 12 (Konsumsi dan Produksi yang Bertanggung Jawab).
 
-## Learning Laravel
+## Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Untuk Petugas Produksi dan Admin**
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Login dan logout dengan pembatasan akses berdasarkan role
+- Dashboard: jumlah kegiatan per proses, grafik produksi per bulan, dan kegiatan terbaru
+- Pencatatan empat kegiatan produksi (tambah, ubah, hapus, cari, urutkan, pagination):
+  - Seleksi dan persiapan induk
+  - Pemijahan ikan
+  - Pemeliharaan dan pembesaran benih
+  - Panen benih
+- Validasi isian form dan notifikasi hasil proses
+- Pencatatan pengguna dan waktu input pada setiap data kegiatan
+- Laporan kegiatan produksi berdasarkan periode dan jenis kegiatan, dengan cetak PDF dan ekspor Excel
+- Pengaturan akun: ubah nama lengkap dan ganti password
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Khusus Admin**
 
-## Agentic Development
+- Data master jenis ikan dan kolam (dengan pencegahan duplikasi dan penolakan hapus data yang sedang dipakai)
+- Kelola pengguna: tambah akun, ubah data dan role, nonaktifkan akun, reset password
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+**Di luar cakupan:** pemasaran dan distribusi benih, transaksi penjualan, pengadaan barang, pengelolaan keuangan, dan pengendalian peralatan kolam otomatis.
 
-```bash
-composer require laravel/boost --dev
+## Peran pengguna
 
-php artisan boost:install
+| Peran | Hak akses |
+|---|---|
+| Petugas Produksi | Mengelola data empat kegiatan produksi, melihat dashboard, mencetak laporan, mengatur akun sendiri |
+| Admin | Semua hak Petugas Produksi, ditambah mengelola data master (jenis ikan, kolam) dan pengguna |
+
+## Teknologi
+
+- PHP 8.3 atau lebih baru
+- Laravel
+- MySQL
+- Bootstrap 5 dan Bootstrap Icons (via CDN)
+- Chart.js (grafik dashboard)
+- barryvdh/laravel-dompdf (cetak PDF)
+- maatwebsite/excel (ekspor Excel)
+- Git dan GitHub, Laragon (lingkungan pengembangan)
+
+## Instalasi (lingkungan lokal)
+
+### Prasyarat
+
+- PHP 8.3 atau lebih baru
+- Composer
+- MySQL (sudah termasuk di Laragon)
+- Git
+
+### Langkah
+
+1. Clone repository:
+
+   ```
+   git clone https://github.com/<akun>/tubes-bbi-pandak-kelompok-10.git
+   cd tubes-bbi-pandak-kelompok-10
+   ```
+
+2. Pasang dependensi:
+
+   ```
+   composer install
+   ```
+
+3. Salin file environment dan buat kunci aplikasi:
+
+   ```
+   copy .env.example .env
+   php artisan key:generate
+   ```
+
+   (Di Linux atau macOS gunakan `cp .env.example .env`.)
+
+4. Buat database kosong bernama `bbi_pandak` (lewat HeidiSQL atau phpMyAdmin), lalu sesuaikan `.env`:
+
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=bbi_pandak
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+5. Jalankan migrasi dan seeder:
+
+   ```
+   php artisan migrate:fresh --seed
+   ```
+
+6. Jalankan aplikasi:
+
+   ```
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000`. Jika memakai Laragon, aplikasi juga dapat diakses di `http://<nama-folder>.test`.
+
+### Akun contoh (hanya untuk pengembangan)
+
+| Username | Password | Role |
+|---|---|---|
+| `admin` | `admin12345` | Admin |
+| `petugas` | `petugas12345` | Petugas Produksi |
+
+> Seeder juga membuat data contoh 6 bulan terakhir untuk menguji dashboard dan laporan. **Jangan menjalankan seeder ini di server produksi.** Lihat bagian Deploy.
+
+## Struktur proyek
+
+```
+app/
+  Http/Controllers/     Controller tiap modul
+  Http/Middleware/      CekRole (pembatasan akses per role)
+  Models/               KegiatanProduksi (kelas induk), SeleksiInduk, Pemijahan,
+                        Pemeliharaan, Panen, JenisIkan, Kolam, User
+  Exports/              LaporanExport (ekspor Excel)
+database/
+  migrations/           Struktur tabel
+  seeders/              Akun, data master, dan data contoh
+resources/views/
+  layouts/admin.blade.php   Layout utama (sidebar dan navbar)
+  components/               Komponen bersama (th-urut)
+routes/
+  web.php               Login, logout, dan pemuat otomatis routes/modul/*
+  modul/                File route per modul (satu file per bagian pekerjaan)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Model data
 
-## Contributing
+`KegiatanProduksi` adalah kelas induk (abstract) yang diwarisi `SeleksiInduk`, `Pemijahan`, `Pemeliharaan`, dan `Panen`. Kelas induk menangani relasi jenis ikan, pencarian, pengurutan, serta pencatatan pengguna dan waktu input (`created_by`, `updated_by`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Pembagian tugas kelompok
 
-## Code of Conduct
+| Anggota | Bagian |
+|---|---|
+| Gerard Pamungkas Agierta Putra/109062500127 | Fondasi (database, model, layout), login dan logout, pembatasan role, kelola akun |
+| Mega Nur Khasanah/109062500034| Data master (jenis ikan, kolam), kelola pengguna, dashboard |
+| Aurelia Reja Azzahra/109062500078 | Seleksi induk dan pemijahan |
+| Hasya Fakhrurrafif/10906230019| Laporan PDF dan Excel, pemeliharaan, panen |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+## Alur kerja Git
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Cabang `main` hanya berisi kode yang sudah diuji dan berjalan.
+- Setiap anggota bekerja di cabangnya sendiri, misalnya `anggota2/data-master`.
+- Sebelum mulai bekerja: `git checkout main`, `git pull`, pindah ke cabang sendiri, lalu `git merge main`.
+- Setelah fitur selesai, push cabang dan buka Pull Request untuk ditinjau anggota lain sebelum di-merge ke `main`.
+- Perubahan struktur database selalu lewat **migration baru**. Jangan mengedit migration yang sudah di-merge, dan jangan mengubah tabel langsung di phpMyAdmin.
+- File `.env` tidak pernah di-commit. Database tiap anggota bersifat lokal dan dibuat dari migration dan seeder yang sama.
 
-## License
+## Deploy
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Siapkan server dengan PHP 8.3 atau lebih baru, MySQL, Composer, dan Apache atau Nginx, serta domain.
+2. Ambil kode, lalu `composer install --no-dev --optimize-autoloader`.
+3. Arahkan document root ke folder `public`.
+4. Salin `.env.example` menjadi `.env`, lalu atur `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, dan koneksi database.
+5. Jalankan `php artisan key:generate` dan `php artisan migrate --force`.
+6. **Jangan** menjalankan seeder lengkap. Buat akun Admin pertama lewat Tinker dengan password kuat:
+
+   ```
+   php artisan tinker
+   App\Models\User::create(['nama_lengkap' => 'Admin BBI', 'username' => 'admin', 'password' => 'GantiDenganPasswordKuat1', 'role' => 'admin']);
+   ```
+
+7. Jalankan `php artisan config:cache`, `php artisan route:cache`, dan `php artisan view:cache`.
+8. Aktifkan HTTPS dan jadwalkan cadangan database harian.
+
+## Dokumentasi perancangan
+
+Analisis kebutuhan (use case, activity diagram), desain sistem (sequence diagram, class diagram, component diagram, deployment diagram), dan kebutuhan non-fungsional tercantum dalam laporan Tugas Besar kelompok.
+
+## Lisensi
+
+Proyek ini dibuat untuk keperluan akademik.
